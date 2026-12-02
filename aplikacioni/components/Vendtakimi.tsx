@@ -58,9 +58,9 @@ export default function Vendtakimi() {
           setGjendja("success");
         },
         (error) => {
-          if (error.code === error.PERMISSION_DENIED) {
+          if (error.code === 1) {
             setGjendja("denied");
-          } else if (error.code === error.TIMEOUT) {
+          } else if (error.code === 3) {
             setGjendja("timeout");
           } else {
             setGjendja("unavailable");
