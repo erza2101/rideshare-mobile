@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { gjejUdhetimin } from "@/lib/udhetimet";
+import Vendtakimi from "@/components/Vendtakimi";
 
 type Parametrat = {
   params: Promise<{ id: string }>;
@@ -57,6 +58,8 @@ async function DetajetUdhetimit({
       <p>Ora: {udhetim.ora}</p>
       <p>Vende të lira: {udhetim.vende}</p>
       <p>Vendtakimi: {udhetim.vendtakimi}</p>
+
+      <Vendtakimi />
 
       {udhetim.vende > 0 ? (
         <Link
