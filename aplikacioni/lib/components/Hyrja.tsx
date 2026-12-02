@@ -1,6 +1,5 @@
 import "server-only";
 import { getServerSession } from "next-auth";
-import { connection } from "next/server";
 import { getAuthOptions, githubOAuthIsConfigured } from "@/lib/auth";
 import HyrjaButton from "@/components/HyrjaButton";
 
@@ -14,7 +13,6 @@ export default async function Hyrja() {
     );
   }
 
-  await connection();
   const session = await getServerSession(getAuthOptions());
 
   return <HyrjaButton emri={session?.user.name} />;
