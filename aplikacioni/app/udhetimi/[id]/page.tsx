@@ -1,33 +1,17 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 import Vendtakimi from "@/components/Vendtakimi";
+import GjendjaUdhetimit from "@/lib/components/GjendjaUdhetimit";
 
 type Parametrat = {
   params: Promise<{ id: string }>;
 };
 
-export default function FaqjaUdhetimit({ params }: Parametrat) {
-  return (
-    <Suspense
-      fallback={
-        <main className="p-6">
-          <p>Po ngarkohet udhëtimi...</p>
-        </main>
-      }
-    >
-      <DetajetUdhetimit params={params} />
-    </Suspense>
-  );
-}
+export const instant = false;
 
-async function DetajetUdhetimit({
-  params,
-}: {
-  params: Parametrat["params"];
-}) {
+export default async function FaqjaUdhetimit({ params }: Parametrat) {
   const { id } = await params;
   await connection();
   let udhetim;
@@ -56,23 +40,10 @@ async function DetajetUdhetimit({
       </h1>
 
       <p>Ora: {udhetim.ora}</p>
-      <p>Vende të lira: {udhetim.vende}</p>
       <p>Vendtakimi: {udhetim.vendtakimi}</p>
 
       <Vendtakimi />
-
-      {udhetim.vende > 0 ? (
-        <Link
-          href={`/udhetimi/${id}/kerkesa`}
-          className="mt-4 inline-block rounded bg-blue-600 px-4 py-2 text-white"
-        >
-          Kërko vend
-        </Link>
-      ) : (
-        <button className="mt-4 font-semibold" disabled>
-          Nuk ka vende të lira
-        </button>
-      )}
+      <GjendjaUdhetimit udhetim={udhetim} />
     </main>
   );
 }

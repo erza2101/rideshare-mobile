@@ -1,28 +1,16 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { gjejUdhetimin } from "@/lib/udhetimet";
+import GjendjaUdhetimit from "@/lib/components/GjendjaUdhetimit";
 
 type Parametrat = {
   params: Promise<{ id: string }>;
 };
 
-export default function FaqjaKerkeses({ params }: Parametrat) {
-  return (
-    <Suspense
-      fallback={
-        <main className="p-6">
-          <p>Po ngarkohet kërkesa...</p>
-        </main>
-      }
-    >
-      <FormaKerkeses params={params} />
-    </Suspense>
-  );
-}
+export const instant = false;
 
-async function FormaKerkeses({ params }: Parametrat) {
+export default async function FaqjaKerkeses({ params }: Parametrat) {
   const { id } = await params;
   await connection();
   let udhetim;
@@ -43,23 +31,14 @@ async function FormaKerkeses({ params }: Parametrat) {
 
   if (!udhetim) notFound();
 
-  if (udhetim.vende <= 0) {
-    return (
-      <main className="p-6">
-        <Link href={`/udhetimi/${id}`}>← Kthehu te detajet</Link>
-        <h1>Nuk ka vende të lira</h1>
-      </main>
-    );
-  }
-
   return (
     <main className="p-6">
       <Link href={`/udhetimi/${id}`}>← Kthehu te detajet</Link>
-      <h1>Simulim: Në pritje</h1>
+      <h1>Kërko vend</h1>
       <p>
-        Kërkesa për {udhetim.nisja} nuk është dërguar te shoferi.
+        {udhetim.nisja} – {udhetim.destinacioni} · {udhetim.ora}
       </p>
-      <p>Ruajtjen dhe konfirmimin real do t’i shtojmë më vonë.</p>
+      <GjendjaUdhetimit udhetim={udhetim} faqjaKerkeses />
     </main>
   );
 }
